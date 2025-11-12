@@ -20,6 +20,7 @@ var liquidscript_3 = "thread.run(every=.1, fun () -> print(\"{";
 var liquidscript_4 = "";
 
 config.stations.forEach(station => {
+  station.id = station.id.replace(/[^a-zA-Z0-9_]/g, "__");
   liquidscript_1 += "audio_" + station.id + " = mksafe(input.http(\"" + station.url + "\"))\n";
   liquidscript_2 += "func_" + station.id + " = peak(duration=.1,audio_" + station.id + ")\n";
   liquidscript_3 += '\\"' + station.id + '\\":#{func_' + station.id + '.peak()}0,';
@@ -40,7 +41,7 @@ child.stdout.on("data", data => {
   if (isditjson(data)) {
     io.emit("wapper", JSON.parse(data.toString()));
   } else {
-    console.log("liquidsoap: " +  data);
+    console.log("liquidsoap: " + data);
   }
 });
 
